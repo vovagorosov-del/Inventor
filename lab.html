@@ -1,0 +1,116 @@
+<style>
+.newMode>header,.newMode>main,.newMode>footer,body:not(.newMode) #lab{display:none}
+#lab{height:100dvh;background:#101419;position:relative;overflow:hidden}
+#lab button:disabled{opacity:.43}
+#lab .bar{display:flex;align-items:center;justify-content:space-between;padding:0 17px;height:65px;border-bottom:1px solid var(--line)}
+#lab .group4{display:flex;align-items:center;gap:7px}
+#layout4{display:grid;grid-template-columns:226px minmax(0,1fr) 260px;height:calc(100dvh - 65px)}
+#stage4{position:relative;overflow:hidden}
+#stage4 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage4 canvas:active{cursor:grabbing}
+#lab .pane{overflow:auto;background:#191e24;padding:15px;scrollbar-width:thin;scrollbar-color:#454c55 transparent}
+#lab h3{margin:6px 0 11px;letter-spacing:-.25px}
+#lab .panel4{padding:14px 0;border-bottom:1px solid var(--line)}
+#lab .panel4:first-child{padding-top:0}
+#lab button{font-size:14px}
+#lab .cta{font-weight:650}
+#lab .row{gap:6px;margin:7px 0}
+#lab .field4{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0;color:#bdc4cd;font-size:13px}
+#lab select,#lab input[type=number],#lab input[type=text]{background:#10151b;color:white;border:1px solid #373f49;min-width:0;border-radius:7px;padding:7px;min-height:32px;font:inherit}
+#lab input[type=number]{width:82px}
+#lab input[type=checkbox]{accent-color:var(--accent)}
+#lab .catalog4{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:17px}
+#lab .catalog4 button{display:flex;flex-direction:column;font-size:12px;gap:1px;padding:5px 2px 9px;background:#232a31;border-color:#343c46}
+#lab .catalog4 button:hover{background:#353d47;border-color:var(--accent)}
+#lab .catalog4 img{height:53px;width:100%;object-fit:contain;pointer-events:none}
+#lab .catalog4 button:last-child:nth-child(odd){grid-column:span 2}
+#lab .hud{position:absolute;left:14px;right:14px;top:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+#lab .hud>*{pointer-events:auto}
+#lab .hud .island{max-width:100%;padding:6px}
+#lab .hud button{font-size:13px;min-height:31px;padding:5px 9px}
+#lab .hint4{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:94%;padding:10px 15px;border-radius:10px;text-align:center;background:#10151bea;border:1px solid #ffffff23;pointer-events:none;font-size:13px;color:#d6dee7}
+#lab .terminals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#lab .terminals button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:26px;min-height:26px;padding:0;border:2px solid white;box-shadow:0 2px 6px #0008;color:white;font-weight:bold}
+#lab .terminals .hot{box-shadow:0 0 0 4px #ff9823}
+#lab .joint4{font-size:12px;display:flex;align-items:center;gap:3px;justify-content:space-between;margin:6px 0}
+#lab .joint4 button{min-height:25px;padding:2px 7px}
+#lab .metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+#lab .metrics div{background:#12171d;padding:9px;border-radius:8px;font-size:12px;color:var(--mut)}
+#lab .metrics b{display:block;color:#ffad68;font-size:16px}
+#lab .axis4{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#lab .axis4 input{width:100%;margin-top:4px}
+#lab .axis4 label{text-align:center;font-size:12px;color:var(--mut)}
+#lab .axis4 button{min-height:31px;font-size:13px;padding:5px}
+#lab .info4{font-size:13px;line-height:1.52;color:#bac5d2}
+#lab .warning{color:#ffad69}
+#lab .mobile4{display:none}
+#lab.landing #layout4{height:100%;display:block}
+#lab.landing #layout4>.pane,#lab.landing .bar,#lab.landing .hud,#lab.landing .hint4,#lab.landing .mobile4,#lab.landing .terminals{display:none}
+#lab.landing #stage4{height:100%;position:absolute;inset:0}
+#cover4{position:absolute;inset:0;background:linear-gradient(90deg,#0b1017 2%,#0b1017f5 22%,#0b101780 42%,transparent 62%),linear-gradient(#090e16c9,transparent 22%,transparent 77%,#090e16bd);display:flex;flex-direction:column;justify-content:space-between;padding:4.2vh 6.4vw;pointer-events:none;overflow:auto}
+#cover4 button{pointer-events:auto}
+#cover4 .brand{font-size:30px}
+#cover4 .brand svg{height:40px;width:40px}
+#lab .coverMain{max-width:570px;margin:36px 0}
+#lab .coverMain h1{font-size:clamp(52px,5.5vw,94px);line-height:1.01;letter-spacing:-.055em;margin:0 0 22px;font-weight:700}
+#lab .coverMain p{color:#c0c8d2;font-size:clamp(16px,1.37vw,21px);max-width:400px;line-height:1.5;margin-bottom:30px}
+#lab .coverMain button{font-size:16px;border-radius:11px;padding:15px 23px}
+#lab .coverMain .cta{gap:16px}
+#lab .link4{background:none;border:0;justify-content:flex-start;font-size:15px;padding:8px 0;color:#c7d0db}
+#lab .link4:hover{color:var(--accent)}
+#lab .foot4{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+#lab .sceneName{font-size:13px;color:#c6d1da;letter-spacing:.03em}
+#lab .pin4{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff9145;margin-right:7px}
+#lab .coverMain .group4{gap:12px;flex-wrap:wrap}
+#lab .picker4{width:min(575px,94vw)}
+#lab .preset4{justify-content:flex-start;text-align:left;display:flex;width:100%;padding:14px 17px;gap:16px}
+#lab .preset4 small{display:block;font-weight:400;margin-top:4px}
+#lab .preset4 b{font-size:15px}
+#lab .preset4 svg{color:var(--accent)}
+#lab .preset4 i{width:80px}
+#lab .preset4 img{width:90px;height:60px;object-fit:contain}
+@media(max-width:1160px){#layout4{grid-template-columns:193px 1fr 225px}#lab .pane{padding:10px}#lab .hud{flex-wrap:wrap;top:10px;left:10px;right:10px}#lab .bar .brand span,#lab .hide4{display:none}#lab .hud button{padding:5px}#lab .coverMain h1{font-size:5.7vw}}
+@media(max-width:880px){
+#lab .mobile4{display:flex;justify-content:space-around;align-items:center;height:52px}
+#layout4{display:block;height:calc(100dvh - 108px)}#stage4{height:100%}
+#lab .bar{height:56px;padding:0 7px}#lab .bar button{padding:7px 9px}#lab .bar .group4{gap:3px}#lab .bar .brand{display:none}
+#lab .pane{position:absolute;top:56px;bottom:52px;z-index:5;width:min(285px,86%);display:none;box-shadow:4px 0 24px #0006;padding:15px}
+#lab .pane.reveal{display:block}#inspector4{right:0}
+#lab .coverMain{margin-top:36svh;margin-bottom:12px}
+#cover4{padding:20px 6%;background:linear-gradient(#0a1018a8,transparent 18%,transparent 32%,#0b1017ec 49%,#0b1017 69%)}
+#lab .coverMain h1{font-size:clamp(38px,8vw,64px);margin-bottom:12px}
+#lab .coverMain p{font-size:16px;margin:10px 0 16px}
+#lab .coverMain button{padding:13px 16px;font-size:14px}
+#lab .foot4{gap:5px 18px}#lab .link4{font-size:13px}
+#cover4 .brand{font-size:22px}#cover4 .brand svg{width:28px}
+#lab .sceneName{display:none}
+#lab .hud{flex-direction:column;gap:6px}
+#lab .hint4{bottom:10px}
+}
+@media(max-width:500px){#lab .bar button{padding:6px 7px;font-size:13px}#run4{white-space:nowrap}#lab .bar #store4{font-size:0}#lab .bar #store4:after{content:'Сохранить';font-size:12px}}
+@media(max-width:365px){#lab .bar #store4:after{content:'↓'}#lab .bar #back4{display:none}}
+#lab .setting4{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+#lab .setting4 input{width:18px;height:18px}
+</style>
+<div id="lab" class="landing">
+<div class="bar">
+<div class="group4"><button onclick="Lab.menu()" title="Главное меню">☰</button><div class="brand" id="brand4"></div><button onclick="Lab.gallery()" title="Примеры">Модели</button></div>
+<div class="group4"><button id="back4" onclick="Lab.undo()" title="Отменить">↶</button><button class="cta" id="run4" onclick="Lab.run()">▶ Запуск</button><button onclick="Lab.stop()" title="Сбросить симуляцию">↺</button></div>
+<div class="group4"><button onclick="Lab.help()" title="Справка">?</button><button id="store4" onclick="Lab.save()">Сохранить</button></div></div>
+<div id="layout4">
+<div class="pane" id="parts4"></div>
+<div id="stage4"><div class="terminals" id="pins4"></div>
+<div class="hud"><div class="group4 island" id="modes4"><button onclick="Lab.mode(0)">Выбор</button><button onclick="Lab.mode(1)">Связь</button><button onclick="Lab.mode(2)">Провод</button></div>
+<div class="group4 island"><button title="Вид сверху" onclick="Lab.cam(1)">Сверху</button><button title="Вернуть камеру" onclick="Lab.cam(0)">⌂</button><button title="Отдалить" onclick="Lab.cam(2)">−</button><button title="Приблизить" onclick="Lab.cam(3)">+</button><button onclick="Lab.sky()" title="Окружение">◩</button></div></div>
+<div class="hint4" id="hint4"></div></div>
+<div class="pane" id="inspector4"></div></div>
+<div class="mobile4"><button onclick="Lab.drawer('parts4')">Детали</button><button onclick="Lab.drawer('inspector4')">Свойства и физика</button></div>
+<div id="cover4">
+<div class="row"><div id="logo4" class="brand"></div><button class="soft" onclick="Lab.projects()">Мои проекты</button></div>
+<div class="coverMain"><h1>Инженерная<br>мастерская</h1>
+<p>Собирай механизмы, подключай питание и проверяй свои идеи в движении.</p>
+<div class="group4"><button class="cta" id="continue4" onclick="Lab.resume()">Запустить тележку →</button><button onclick="Lab.newBuild()">＋ Новая сборка</button></div></div>
+<div class="row"><div class="foot4"><button class="link4" onclick="Lab.gallery()">Галерея моделей</button><button class="link4" onclick="Lab.classic(2)">Испытания</button><button class="link4" onclick="Lab.training()">Обучение</button><button class="link4" onclick="Lab.settings()">Настройки</button></div><div class="sceneName"><i class="pin4"></i>Электротележка · 3D</div></div>
+</div>
+<dialog id="box4" class="picker4"><div class="row"><h2 id="heading4"></h2><button onclick="this.closest('dialog').close()">✕</button></div><div id="content4"></div></dialog>
+</div>

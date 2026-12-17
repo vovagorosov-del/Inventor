@@ -1,0 +1,7 @@
+const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8')
+let base=read('v3.html').replace('<div class="brand">','<button class="flat" onclick="Lab.menu()" title="Главное меню">☰</button><div class="brand">').replace('if(running){\n let dt=', 'if(document.body.classList.contains("newMode")){last=t;return}\n if(running){\n let dt=').replace('let w=work.clientWidth,h=work.clientHeight','let w=work.clientWidth,h=work.clientHeight;if(!w||!h)return').replace('onkeydown=e=>{','onkeydown=e=>{if(document.body.classList.contains("newMode"))return;').replace('if(!tutorial){\n if(tipShown','if(document.body.classList.contains("newMode"))return; if(!tutorial){\n if(tipShown').replace('initWorld();welcome();','initWorld();')
+base=base.replace('</script></html>',()=>'</script>\n'+read('lab.html')+'\n<script>const Physics={}</script>\n<script src="physics.js"></script>\n<script src="lab.js"></script></html>')
+fs.writeFileSync('physics.js','(function(exports){\n'+read('rapier/rapier.cjs.js')+'\n})(Physics);')
+fs.writeFileSync('index.html',base)
+for(const f of ['three.min.js','physics.js','lab.js'])base=base.replace('<script src="'+f+'"></script>',()=>'<script>\n'+read(f)+'\n</script>')
+fs.writeFileSync('../Inventor.html',base.replace('</html>',()=>'<script type="text/plain">\n'+read('LICENSE')+read('rapier/LICENSE')+'</script></html>'))
